@@ -21,17 +21,18 @@ from typing import Any
 
 from evalkit.capabilities import Capabilities
 
-# Variables that would make the CLI bill an API account or another backend instead of the user's subscription,
-# and the marker of a parent Claude Code session.
-_STRIP = (
-    "ANTHROPIC_API_KEY",
-    "ANTHROPIC_AUTH_TOKEN",
-    "ANTHROPIC_BASE_URL",
-    "CLAUDE_CODE_USE_BEDROCK",
-    "CLAUDE_CODE_USE_VERTEX",
-    "CLAUDECODE",
-    "CLAUDE_CODE_ENTRYPOINT",
-)
+# Every Anthropic or Claude Code variable is removed from the CLI's environment: an API key or a cloud switch would
+# bill an account other than the user's subscription, and a parent Claude Code session's own variables (its session
+# id, messaging socket and token) must not reach a child run. Kept: the folder of the user's sign-in.
+_KEEP = frozenset({"CLAUDE_CONFIG_DIR"})
+
+
+def _clean_env() -> dict[str, str]:
+    return {
+        k: v
+        for k, v in os.environ.items()
+        if k in _KEEP or not k.startswith(("ANTHROPIC", "CLAUDE"))
+    }
 
 
 def _schema(tool_names: list[str]) -> dict:
@@ -96,7 +97,7 @@ class ClaudeCodeChat:
             system += "\n\nTools you may call, one per reply (put it in `tool`; set `tool` to null when you answer):\n"
             system += "\n".join(json.dumps(t["function"], ensure_ascii=False) for t in tools)
         system += "\n\nReply only in the given JSON shape: `text` is your message (empty while you call a tool)."
-        env = {k: v for k, v in os.environ.items() if k not in _STRIP}
+        env = _clean_env()
         with tempfile.TemporaryDirectory() as tmp:
             sp = Path(tmp) / "system.txt"
             sp.write_text(system, encoding="utf-8")
