@@ -1,0 +1,9 @@
+{
+ "source": "evalkit/out/delta",
+ "rows": {
+  "gold_eval_by_language": 83,
+  "gold_quality": 2,
+  "gold_training_curves": 720,
+  "silver_runs": 84
+ }
+}

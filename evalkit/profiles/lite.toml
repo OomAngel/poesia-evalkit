@@ -1,0 +1,27 @@
+# Lite stack: what a stranger can run with `pip install` and one model route (docs/EVALKIT_LITE_PROFILE_DESIGN_2026-12-08.md).
+# No server, no Java, no GPU, nothing downloaded at run time but the model's answers.
+[warehouse]
+factory = "evalkit.adapters.oss.duckdb_warehouse:DuckDBWarehouse"
+delta_dir = "${POESIA_LITE_TABLES:-evalkit/data/lite/tables}"
+table_format = "parquet"
+
+[retriever]
+factory = "evalkit.adapters.lite.memory_retriever:MemoryRetriever"
+chunks_file = "${POESIA_LITE_CHUNKS:-evalkit/data/lite/docs_chunks.jsonl}"
+vectors_file = "${POESIA_LITE_VECTORS:-evalkit/data/lite/docs_vectors_bge-m3.npy}"
+dense = "${POESIA_LITE_DENSE:-off}"
+
+# D5: a free hosted key first (fast on any machine); the user's own Claude subscription with POESIA_CHAT_STACK=claude;
+# any OpenAI-compatible endpoint (a local Ollama only with an NVIDIA GPU of 6-8 GB) through POESIA_LLM_URL.
+[chat]
+factory = "evalkit.adapters.oss.openai_compat_chat:OpenAICompatChat"
+base_url = "${POESIA_LLM_URL:-https://api.groq.com/openai/v1}"
+model = "${POESIA_LLM_MODEL:-qwen/qwen3.8-27b}"
+api_key = "${POESIA_LLM_KEY:-}"
+
+[tracker]
+factory = "evalkit.adapters.lite.local:LocalTracker"
+path = "${POESIA_LITE_MLFLOW:-evalkit/out/mlflow-lite.db}"
+
+[telemetry]
+factory = "evalkit.adapters.lite.local:NoTelemetry"

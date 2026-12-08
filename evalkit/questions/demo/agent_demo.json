@@ -1,0 +1,12 @@
+[
+  {"id": "runs_recorded", "question": "How many evaluation runs are recorded?",
+   "gold_sql": "SELECT count(DISTINCT run_id) FROM gold_eval_by_language"},
+  {"id": "languages_evaluated", "question": "Which languages have evaluation results?",
+   "gold_sql": "SELECT string_agg(DISTINCT language, ', ' ORDER BY language) FROM gold_eval_by_language"},
+  {"id": "base_models", "question": "How many different base models were evaluated?",
+   "gold_sql": "SELECT count(DISTINCT base_model) FROM gold_eval_by_language WHERE base_model IS NOT NULL"},
+  {"id": "max_poems_one_eval", "question": "What is the largest number of poems scored in one language by one run?",
+   "gold_sql": "SELECT max(poems) FROM gold_eval_by_language"},
+  {"id": "experiments", "question": "How many experiments do the runs belong to?",
+   "gold_sql": "SELECT count(DISTINCT experiment) FROM silver_runs"}
+]

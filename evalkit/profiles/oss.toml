@@ -1,0 +1,28 @@
+# Open-source stack: DuckDB over the local Delta tables (evalkit/lakehouse/build_local.py), a local
+# OpenAI-compatible model server (Ollama or vLLM), and pgvector, MLflow and an OpenTelemetry collector on
+# the Veriton through the SSH tunnel (deploy/veriton/evalkit.sh tunnel). No account, no cloud.
+[warehouse]
+factory = "evalkit.adapters.oss.duckdb_warehouse:DuckDBWarehouse"
+delta_dir = "${POESIA_DELTA_DIR:-evalkit/out/delta}"
+
+[chat]
+factory = "evalkit.adapters.oss.openai_compat_chat:OpenAICompatChat"
+base_url = "${POESIA_LLM_URL:-http://localhost:11434/v1}"
+model = "${POESIA_LLM_MODEL}"
+
+[retriever]
+factory = "evalkit.adapters.oss.pgvector_retriever:PgVectorRetriever"
+host = "${POESIA_PG_HOST:-localhost}"
+port = "${POESIA_PG_PORT:-15432}"
+user = "evalkit"
+database = "evalkit"
+password_file = "${POESIA_PG_PASSWORD_FILE:-~/.config/poesia-evalkit/pg_password}"
+model = "intfloat/multilingual-e5-small"
+
+[tracker]
+factory = "evalkit.adapters.oss.mlflow_server_tracker:MlflowServerTracker"
+uri = "${POESIA_MLFLOW_URI:-http://localhost:15000}"
+
+[telemetry]
+factory = "evalkit.adapters.oss.otlp_telemetry:OtlpTelemetry"
+endpoint = "${POESIA_OTLP_ENDPOINT:-http://localhost:14318}"

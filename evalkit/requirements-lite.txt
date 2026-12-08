@@ -1,0 +1,4 @@
+# The lite profile's runtime (docs/EVALKIT_LITE_PROFILE_DESIGN_2026-12-08.md): DuckDB for the shipped Parquet tables and
+# the OpenAI client for any OpenAI-compatible endpoint. No Java, no Spark, no torch, no server.
+duckdb==2.0.1
+openai==3.62.2

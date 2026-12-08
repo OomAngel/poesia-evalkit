@@ -1,0 +1,7 @@
+# Optional: dense retrieval with bge-m3 in the lite profile (POESIA_LITE_DENSE=BAAI/bge-m3; about 2.2 GB of weights on
+# first use; only the question is embedded, the chunk vectors ship prebuilt). CPU build of torch.
+-r requirements-lite.txt
+numpy==2.5.5
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+sentence-transformers==6.3.0

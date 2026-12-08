@@ -1,0 +1,12 @@
+[
+  {"id": "report_security_issue", "question": "How should I report a security problem I find in PoesIA?", "answerable": true,
+   "gold_paths": ["SECURITY.md"], "must_contain": ["privately"], "evidence": "report it privately to the author"},
+  {"id": "engine_licence", "question": "Under which licence is the PoesIA engine released?", "answerable": true,
+   "gold_paths": ["README.md"], "must_contain": ["MIT"], "evidence": "License: MIT"},
+  {"id": "python_version", "question": "Which Python version does PoesIA require?", "answerable": true,
+   "gold_paths": ["README.md"], "must_contain": ["3.13"], "evidence": "Python 3.13"},
+  {"id": "independent_package", "question": "Which of PoesIA's internal packages may not depend on any other PoesIA package?", "answerable": true,
+   "gold_paths": ["docs/ARCHITECTURE.md"], "must_contain": ["phonology"], "evidence": "`phonology/`** has zero dependency on any other `poesia` package"},
+  {"id": "support_hotline", "question": "What is the phone number of PoesIA's customer support line?", "answerable": false,
+   "gold_paths": [], "must_contain": [], "evidence": ""}
+]

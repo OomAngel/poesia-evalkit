@@ -1,0 +1,5 @@
+{
+ "model": "BAAI/bge-m3",
+ "rows": 1250,
+ "chunks_sha256": "0bbf56d3c59271ecce33ad7ca2a420e7a42696cf2e2e28813b3f9d91a2f4584b"
+}
