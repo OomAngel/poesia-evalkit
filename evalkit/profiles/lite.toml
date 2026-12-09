@@ -11,8 +11,8 @@ chunks_file = "${POESIA_LITE_CHUNKS:-evalkit/data/lite/docs_chunks.jsonl}"
 vectors_file = "${POESIA_LITE_VECTORS:-evalkit/data/lite/docs_vectors_bge-m3.npy}"
 dense = "${POESIA_LITE_DENSE:-off}"
 
-# D5: a free hosted key first (fast on any machine); the user's own Claude subscription with POESIA_CHAT_STACK=claude;
-# any OpenAI-compatible endpoint (a local Ollama only with an NVIDIA GPU of 6-8 GB) through POESIA_LLM_URL.
+# A free hosted key first (Groq, fast on any machine); an OpenRouter key; any OpenAI-compatible endpoint (a local
+# Ollama only with an NVIDIA GPU of 6-8 GB) through POESIA_LLM_URL.
 [chat]
 factory = "evalkit.adapters.oss.openai_compat_chat:OpenAICompatChat"
 base_url = "${POESIA_LLM_URL:-https://api.groq.com/openai/v1}"

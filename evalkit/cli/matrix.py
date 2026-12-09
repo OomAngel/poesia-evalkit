@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # the repository r
 from evalkit import profiles  # noqa: E402
 
 PORTS = ("warehouse", "chat", "retriever", "tracker", "telemetry")
-# every profile that fills all five ports (a one-port profile such as claude.toml is used through POESIA_<PORT>_STACK)
+# every profile that fills all five ports (a one-port profile is used through POESIA_<PORT>_STACK)
 STACKS = tuple(
     p.stem
     for p in sorted(profiles.PROFILES.glob("*.toml"))

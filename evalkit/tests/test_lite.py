@@ -1,4 +1,4 @@
-"""The lite profile: shipped tables and chunks, BM25 retrieval, the Claude Code route; no server, no Java, no GPU."""
+"""The lite profile: shipped tables and chunks, BM25 retrieval; no server, no Java, no GPU."""
 
 from __future__ import annotations
 
@@ -77,52 +77,3 @@ def test_the_agent_answers_from_the_shipped_tables() -> None:
     wh = profiles.build("lite", "warehouse")
     a = agent.ask("How many evaluation runs are recorded?", wh, _Scripted(), agent.describe(wh))
     assert a.value == 73 and len(a.queries) == 1 and not a.refused
-
-
-def _fake_claude(replies: list[dict], seen: list[dict]):
-    def run(cmd, input, capture_output, text, env, cwd, timeout, check):  # noqa: A002 (subprocess.run's name)
-        seen.append(
-            {
-                "cmd": cmd,
-                "input": input,
-                "env": env,
-                "system": Path(cmd[cmd.index("--system-prompt-file") + 1]).read_text(),
-            }
-        )
-        out = {
-            "is_error": False,
-            "structured_output": replies.pop(0),
-            "usage": {"input_tokens": 5, "output_tokens": 3},
-        }
-        return subprocess.CompletedProcess(cmd, 0, json.dumps(out), "")
-
-    return run
-
-
-def test_claude_code_route_calls_a_tool_then_answers(monkeypatch) -> None:
-    from evalkit.adapters.lite.claude_code_chat import ClaudeCodeChat
-
-    seen: list[dict] = []
-    replies = [
-        {
-            "text": "",
-            "tool": {
-                "name": "run_sql",
-                "arguments": {"sql": "SELECT count(DISTINCT run_id) FROM gold_eval_by_language"},
-            },
-        },
-        {"text": json.dumps({"answer": "73 runs", "value": 73}), "tool": None},
-    ]
-    monkeypatch.setattr(subprocess, "run", _fake_claude(replies, seen))
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "must-not-reach-the-cli")
-    wh = profiles.build("lite", "warehouse")
-    a = agent.ask(
-        "How many evaluation runs are recorded?", wh, ClaudeCodeChat(), agent.describe(wh)
-    )
-    assert a.value == 73 and a.queries[0]["rows"] == 1
-    assert (a.prompt_tokens, a.completion_tokens) == (10, 6)
-    first, second = seen
-    assert "--tools" in first["cmd"] and first["cmd"][first["cmd"].index("--tools") + 1] == ""
-    assert "ANTHROPIC_API_KEY" not in first["env"]  # the user's subscription, never an API account
-    assert "run_sql" in first["system"] and "gold_eval_by_language(" in first["system"]
-    assert "TOOL RESULT" in second["input"] and "YOU CALLED run_sql" in second["input"]

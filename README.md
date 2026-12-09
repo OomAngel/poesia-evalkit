@@ -21,9 +21,9 @@ pip install -r evalkit/requirements-lite.txt     # DuckDB and the OpenAI client,
 
 1. **A free Groq key** (fast on any machine; sign up at groq.com, create a key):
    `export POESIA_LLM_KEY=<your key>` (the default endpoint and model are Groq's `qwen/qwen3.8-27b`).
-2. **Your own Claude subscription**, through Claude Code installed and signed in on this machine:
-   `export POESIA_CHAT_STACK=claude` (optional: `POESIA_CLAUDE_MODEL=haiku|sonnet|opus`). Usage counts against your
-   subscription; nothing else is needed.
+2. **An OpenRouter key** (one account, many models, your own credits; free models end in `:free`):
+   `export POESIA_LLM_URL=https://openrouter.ai/api/v1 POESIA_LLM_MODEL=<model id> POESIA_LLM_KEY=<your key>`.
+   The agent needs a model that supports tool calls.
 3. **Any OpenAI-compatible endpoint**: `POESIA_LLM_URL`, `POESIA_LLM_MODEL`, `POESIA_LLM_KEY` (OpenAI, Azure's v1
    endpoint, llama.cpp). A local Ollama works too (`POESIA_LLM_URL=http://localhost:11434/v1`), but only quickly with
    an NVIDIA GPU of 6-8 GB: on a GPU like an RTX 3070, gemma4:e4b answered in about 7 s a question; without one, expect

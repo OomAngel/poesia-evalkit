@@ -1,5 +1,0 @@
-# The user's own Claude subscription through their local Claude Code CLI (signed in). Used for one port, e.g.
-# POESIA_CHAT_STACK=claude python -m evalkit.cli.agent --stack lite "How many evaluation runs are recorded?"
-[chat]
-factory = "evalkit.adapters.lite.claude_code_chat:ClaudeCodeChat"
-model = "${POESIA_CLAUDE_MODEL:-sonnet}"
